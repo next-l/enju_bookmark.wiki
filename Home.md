@@ -27,7 +27,7 @@ end
 
 `app/helpers/application_helper.rb`を以下のように変更します。
 
-```
+```ruby
 module ApplicationHelper
   include EnjuLeaf::ApplicationHelper
   include EnjuBiblio::ApplicationHelper if defined?(EnjuBiblio)
@@ -38,6 +38,25 @@ module ApplicationHelper
 
   include EnjuBookmark::BookmarkHelper
 end
+```
+
+`app/assets/stylesheets/application.css`を以下のように変更します。
+
+```
+ *= require_tree .
+ *= require_self
+ *= require enju_leaf
+ *= require enju_event/application
+
+ * 以下の行を追加
+ *= require enju_bookmark/acts_as_taggable_stylesheet
+ */
+```
+
+スタイルシートを再生成します。
+
+```sh
+$ bundle exec rake db:migrate RAILS_ENV=production
 ```
 
 その後、アプリケーションを再起動します。
