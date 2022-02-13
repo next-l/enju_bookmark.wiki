@@ -3,7 +3,7 @@
 Gemfileに以下の行を追加します。
 
 ```ruby
-gem 'enju_bookmark', '~> 0.3.1'
+gem 'enju_bookmark', '~> 0.3.2'
 ```
 
 以下のコマンドを実行します。
