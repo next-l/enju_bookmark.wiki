@@ -8,7 +8,7 @@ gem 'enju_bookmark', '~> 0.3.1'
 
 以下のコマンドを実行します。
 
-```
+```ruby
 $ bundle install
 $ bundle exec rake enju_bookmark_engine:install:migrations RAILS_ENV=production
 $ bundle exec rake db:migrate RAILS_ENV=production
