@@ -6,6 +6,14 @@ Gemfileに以下の行を追加します。
 gem 'enju_bookmark', '~> 0.3.1'
 ```
 
+以下のコマンドを実行します。
+
+```
+$ bundle install
+$ bundle exec rake enju_bookmark_engine:install:migrations RAILS_ENV=production
+$ bundle exec rake db:migrate RAILS_ENV=production
+```
+
 `app/models/user.rb`を以下のように変更します。
 
 ```ruby
@@ -17,10 +25,19 @@ class User < ActiveRecord::Base
 end
 ```
 
-以下のコマンドを実行し、アプリケーションを再起動します。
+`app/helpers/application_helper.rb`を以下のように変更します。
 
 ```
-$ bundle install
-$ bundle exec rake enju_bookmark_engine:install:migrations RAILS_ENV=production
-$ bundle exec rake db:migrate RAILS_ENV=production
+module ApplicationHelper
+  include EnjuLeaf::ApplicationHelper
+  include EnjuBiblio::ApplicationHelper if defined?(EnjuBiblio)
+  if defined?(EnjuManifestationViewer)
+    include EnjuManifestationViewer::ApplicationHelper
+    include EnjuManifestationViewer::BookJacketHelper
+  end
+
+  include EnjuBookmark::BookmarkHelper
+end
 ```
+
+その後、アプリケーションを再起動します。
