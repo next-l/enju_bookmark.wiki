@@ -56,7 +56,7 @@ end
 スタイルシートを再生成します。
 
 ```sh
-$ bundle exec rake db:migrate RAILS_ENV=production
+$ bundle exec rake assets:precompile RAILS_ENV=production
 ```
 
 その後、アプリケーションを再起動します。
